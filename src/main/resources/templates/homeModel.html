@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>HomeModel Page</title>
+    <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+    <h1>Hello <spam style="color: blueviolet">PDP</spam></h1>
+    <h1>Hello <spam style="color: green" data-th-text="${username}"></spam></h1>
+    <h1>Email <spam style="color: green" th:text="${email}"></spam></h1>
+
+    <h1>UUID <spam style="color: red" th:text="${uuid}"></spam></h1>
+
+
+
+</body>
+</html>

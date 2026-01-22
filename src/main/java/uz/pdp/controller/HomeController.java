@@ -14,19 +14,8 @@ public class  HomeController {
     public String home() {
         return "home";
     }
-    @GetMapping("/homeModel/{userId}")
-    public ModelAndView homeModel(
-            @PathVariable(name = "userId") UUID id,
-            @RequestParam(name = "username", required = false) String username,
-            @RequestParam(name = "email", required = false) String email
-
-    ) {
-        ModelAndView modelAndView = new ModelAndView();
-        modelAndView.setViewName("home");
-        modelAndView.addObject("uuid", id );
-        modelAndView.addObject("username", username == null ? "anonim user" : username );
-        return modelAndView;
-    }
+    @GetMapping("/homeModel")
+    public String homeModel() { return "homeModel";}
 
     @PutMapping("/userCreator")
     public ModelAndView homePost(

@@ -12,4 +12,14 @@ public class AuthController {
     public ModelAndView loginPage() {
         return new ModelAndView("/auth/login");
     }
+
+    @GetMapping("/register")
+    public ModelAndView registerPage() {
+        return new ModelAndView("/auth/register");
+    }
+
+    @GetMapping("/logout")
+    public ModelAndView logoutPage() {
+        return new ModelAndView("/auth/logout");
+    }
 }
