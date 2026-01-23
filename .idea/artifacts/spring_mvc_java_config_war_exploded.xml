@@ -31,6 +31,10 @@
           <element id="library" level="project" name="Maven: io.micrometer:micrometer-commons:1.14.10" />
           <element id="library" level="project" name="Maven: org.springframework.security:spring-security-config:6.5.4" />
           <element id="library" level="project" name="Maven: org.springframework.security:spring-security-web:6.5.4" />
+          <element id="library" level="project" name="Maven: org.springframework:spring-jdbc:6.2.12" />
+          <element id="library" level="project" name="Maven: org.springframework:spring-tx:6.2.12" />
+          <element id="library" level="project" name="Maven: org.postgresql:postgresql:42.7.7" />
+          <element id="library" level="project" name="Maven: org.checkerframework:checker-qual:3.49.3" />
         </element>
       </element>
       <element id="javaee-facet-resources" facet="spring_mvc_java_config/web/Web" />

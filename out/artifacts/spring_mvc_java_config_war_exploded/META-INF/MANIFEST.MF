@@ -1,5 +1,5 @@
 Manifest-Version: 1.0
 Created-By: IntelliJ IDEA
 Built-By: salohiddinyunusov
-Build-Jdk: Microsoft OpenJDK 17.0.17 - aarch64
+Build-Jdk: Homebrew OpenJDK 21.0.9 - aarch64
 
