@@ -42,16 +42,16 @@ public class SpringSecurityConfiguration {
                 .csrf(csrf -> csrf.disable()) // CSRF ni o'chirish (faqat test uchun)
                 .userDetailsService(customUserDetailsService)
                 .authorizeHttpRequests(authorize -> authorize
-                        .requestMatchers(PUBLIC_URLS).permitAll()
-                        // Role boyicha dashboard chiqarish
-                        .requestMatchers("/admin/**").hasRole("ADMIN") // faqat adminlarga ruxsat
-                        .requestMatchers("/user/**").hasAnyRole("USER","ADMIN") // faqat user lar uchun ruxsat
-                        .anyRequest().authenticated()
+                                .requestMatchers(PUBLIC_URLS).permitAll()
+                                // Role boyicha dashboard chiqarish
+                                .requestMatchers("/admin/**").hasRole("ADMIN") // faqat adminlarga ruxsat
+                                .requestMatchers("/user/**").hasAnyRole("USER", "ADMIN") // faqat user lar uchun ruxsat
+                                .anyRequest().authenticated()
                         // fullyAuthenticated - rememberMe (session) ishlamay qoladi
                         // barcha api larni autentifikatsiyadan otqazish kerak
                 );
 
-        http.formLogin() // yopiq page ga sorov bolsa bunga otadi
+        http.formLogin()
                 .loginPage("/auth/login")
                 .usernameParameter("uname")
                 .passwordParameter("pswd")
@@ -76,7 +76,6 @@ public class SpringSecurityConfiguration {
                 .userDetailsService(customUserDetailsService);
         return http.build();
     }
-
     @Bean
     public PasswordEncoder passwordEncoder() {
 //        return NoOpPasswordEncoder.getInstance(); // faqat test uchun

@@ -22,7 +22,7 @@ public class AuthUserDao {
     public AuthUserDao(NamedParameterJdbcTemplate namedParameterJdbcTemplate) {
         this.namedParameterJdbcTemplate = namedParameterJdbcTemplate;
     }
-
+ // register
     public Integer save(@NonNull AuthUser authUser) {
         String sql = "insert into auth_user(username, password, role) values (:username, :password, :role);";
 
@@ -36,6 +36,7 @@ public class AuthUserDao {
         return (Integer) keyHolder.getKeys().get("id");
     }
 
+    // login
     public Optional<AuthUser> findbyUsername(@NonNull String username) {
         String sql = "select id, username, password, role from auth_user where username = :username";
 
