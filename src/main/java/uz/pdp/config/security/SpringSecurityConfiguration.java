@@ -24,8 +24,8 @@ import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 // user roli bormi yo yoqmi check
 @EnableMethodSecurity(
         prePostEnabled = true,  // @PreAuthorize ni ishlatib beradi (true) da
-        securedEnabled = true,
-        jsr250Enabled = true
+        securedEnabled = true,  // @Secured ni ishlatib beradi, not multi role
+        jsr250Enabled = true    // @RolesAllowed ni ishlatib beradi, multi role
 )
 public class SpringSecurityConfiguration {
     private final CustomUserDetailsService customUserDetailsService;

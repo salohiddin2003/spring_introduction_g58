@@ -69,6 +69,13 @@
             <artifactId>lombok</artifactId>
             <version>1.18.42</version>
         </dependency>
+
+<!--        // jsr250Enabled ishlashi ucun-->
+        <dependency>
+            <groupId>javax.annotation</groupId>
+            <artifactId>jsr250-api</artifactId>
+            <version>1.0</version>
+        </dependency>
     </dependencies>
 
 </project>
