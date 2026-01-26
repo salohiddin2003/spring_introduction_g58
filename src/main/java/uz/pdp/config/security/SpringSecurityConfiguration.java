@@ -2,6 +2,8 @@ package uz.pdp.config.security;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.config.annotation.method.configuration.EnableGlobalMethodSecurity;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.HttpSecurityBuilder;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
@@ -18,6 +20,13 @@ import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 
 @Configuration
 @EnableWebSecurity
+//@EnableGlobalMethodSecurity
+// user roli bormi yo yoqmi check
+@EnableMethodSecurity(
+        prePostEnabled = true,  // @PreAuthorize ni ishlatib beradi (true) da
+        securedEnabled = true,
+        jsr250Enabled = true
+)
 public class SpringSecurityConfiguration {
     private final CustomUserDetailsService customUserDetailsService;
     private final CustomAuthenticatedFailerHandler customAuthenticatedFailerHandler;
@@ -44,8 +53,7 @@ public class SpringSecurityConfiguration {
                 .authorizeHttpRequests(authorize -> authorize
                                 .requestMatchers(PUBLIC_URLS).permitAll()
                                 // Role boyicha dashboard chiqarish
-                                .requestMatchers("/admin/**").hasRole("ADMIN") // faqat adminlarga ruxsat
-                                .requestMatchers("/user/**").hasAnyRole("USER", "ADMIN") // faqat user lar uchun ruxsat
+//                                . // faqat user lar uchun ruxsat
                                 .anyRequest().authenticated()
                         // fullyAuthenticated - rememberMe (session) ishlamay qoladi
                         // barcha api larni autentifikatsiyadan otqazish kerak
