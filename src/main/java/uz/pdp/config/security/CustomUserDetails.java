@@ -23,8 +23,10 @@ public class CustomUserDetails implements UserDetails {
     public Collection<? extends GrantedAuthority> getAuthorities() {
         List<GrantedAuthority> authorities = new ArrayList<>();
 
+
+
         for (AuthRole role : authUser.getRoles()) {
-            authorities.add(new SimpleGrantedAuthority("ROLE_" + role.getName()));
+            authorities.add(new SimpleGrantedAuthority("ROLE_" + role.getCode()));
             for (AuthPermission permission : role.getPermissions()) {
                 authorities.add(new SimpleGrantedAuthority(permission.getCode()));
             }
@@ -66,5 +68,9 @@ public class CustomUserDetails implements UserDetails {
     @Override
     public boolean isEnabled() {
         return true;
+    }
+
+    public AuthUser getAuthUser() {
+        return authUser;
     }
 }

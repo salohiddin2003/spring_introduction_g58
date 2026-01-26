@@ -15,8 +15,8 @@ import javax.annotation.security.RolesAllowed;
 @RequestMapping("/admin")
 public class AdminController {
     @GetMapping("/dashboard")
-    @ResponseBody // bunda page qaytarmaydi faqat String qaytaradi bu holatda
-    @PreAuthorize("hasAnyRole('ADMIN', 'USER')") // boshida role tekshiradi
+    @ResponseBody
+    @PreAuthorize("hasRole('ADMIN')") // boshida role tekshiradi
     // @PostAuthorize("hasRole('ADMIN')") // methodni bajaradi na natija qaytayondsa role ni tekshiradi
     // @Secured("ADMIN") // role ni tekshiradi @PREAUTHORIZE kabi multi role not
     // @RolesAllowed({"ADMIN", "USER"}) // role ni tekshiradi @PREAUTHORIZE kabi multi role bor
