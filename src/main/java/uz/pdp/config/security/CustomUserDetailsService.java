@@ -36,17 +36,14 @@ public class CustomUserDetailsService implements UserDetailsService {
         AuthUser authUser = authUserDao.findbyUsername(username)
                 .orElseThrow(() -> new UsernameNotFoundException("User with " + username + " not found"));
 
-        List<GrantedAuthority> authorities = new ArrayList<>();
-
         var roles = authRoleDao.findAuthRolesByUserId(authUser.getId());
-        for (AuthRole role : roles) {
-            authorities.add(new SimpleGrantedAuthority("ROLE_" + role.getCode()));
 
+        for (AuthRole role : roles) {
             var permissions = authPermissionDao.findAuthPermissionsByRoleId(role.getId());
-            for (AuthPermission permission : permissions) {
-                authorities.add(new SimpleGrantedAuthority(permission.getCode()));
-            }
+            role.setPermissions(permissions);
         }
-        return new User(authUser.getUsername(), authUser.getPassword(), authorities);
+        authUser.setRoles(roles);
+
+        return new CustomUserDetails(authUser);
     }
 }
