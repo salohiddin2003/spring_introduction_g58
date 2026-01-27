@@ -37,6 +37,7 @@ public class SpringSecurityConfiguration {
             "/auth/logout",
             "/auth/homeModel",
             "/home",
+            "/test",
             "/css/**",
             "/js/**"
     };
@@ -49,7 +50,8 @@ public class SpringSecurityConfiguration {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
-                .csrf(csrf -> csrf.disable()) // CSRF ni o'chirish (faqat test uchun)
+                // Tashqi turgan manbadan post va get sorovlar kelmaydi
+                // .csrf(csrf -> csrf.disable()) // CSRF ni o'chirish (faqat test uchun)
                 .userDetailsService(customUserDetailsService)
                 .authorizeHttpRequests(authorize -> authorize
                                 .requestMatchers(PUBLIC_URLS).permitAll()
