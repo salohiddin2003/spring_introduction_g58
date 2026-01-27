@@ -37,6 +37,7 @@ public class SpringSecurityConfiguration {
             "/auth/logout",
             "/auth/homeModel",
             "/home",
+            "/userinfo",
             "/test",
             "/css/**",
             "/js/**"
